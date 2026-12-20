@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -22,8 +22,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # No lockfile is committed yet; once you run `npm install` locally and commit package-lock.json,
-      # you may switch this to `npm ci`.
+      - uses: actions/configure-pages@v5
+      # No lockfile is committed; once you commit package-lock.json, switch to `npm ci`.
       - run: npm install --no-audit --no-fund
       - run: npm run check
       - run: npm run build
