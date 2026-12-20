@@ -84,8 +84,3 @@ the equilibrium cell in the logo, the progress pips, the bookmark. Tokens live i
 
 The mark is a 2×2 payoff matrix — a circle, a cross and the equilibrium diamond — drawn in the same round-capped line
 language as the page illustrations. Regenerate icons and cover after editing `src/design/brand.ts`: `npm run build:assets`.
-
-## Credits
-
-Typeface: [Vazirmatn](https://github.com/rastikerdar/vazirmatn) (SIL OFL 1.1, see `public/fonts/OFL.txt`).
-Made at Atelier Aura.
