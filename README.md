@@ -7,7 +7,7 @@
 **A Farsi, right-to-left book app with real page-turning — plus EPUB and print-PDF editions.**
 هر مبحث، چهار صفحه.
 
-[**Read online**](https://atelieraura.github.io/game-theory/) · [EPUB](public/downloads/game-theory.epub) · [Print PDF (A5)](public/downloads/game-theory-print-a5.pdf)
+[**Read online**](https://theorygambit.github.io/gameTheory/) · [EPUB](public/downloads/game-theory.epub) · [Print PDF (A5)](public/downloads/game-theory-print-a5.pdf)
 
 </div>
 
@@ -38,9 +38,9 @@ Node 20+. The build is plain esbuild (`scripts/build.ts`): no framework tooling 
 
 1. Repo → **Settings → Pages → Build and deployment → Source: GitHub Actions** (one-time).
 2. Push to `main`. `.github/workflows/deploy.yml` validates, tests, builds and publishes to
-   `https://atelieraura.github.io/game-theory/`.
+   `https://theorygambit.github.io/gameTheory/`.
 
-All URLs are relative and routing is hash-based, so it works under `/game-theory/` with no server rewrites.
+All URLs are relative and routing is hash-based, so it works under `/gameTheory/` with no server rewrites.
 
 **On iPhone:** open the site in Safari → Share → *Add to Home Screen*. The icon is `public/icons/apple-touch-icon.png`.
 

@@ -29,10 +29,10 @@
     "tsx": "^4.19.0",
     "typescript": "^5.7.0"
   },
-  "homepage": "https://atelieraura.github.io/game-theory/",
+  "homepage": "https://theorygambit.github.io/gameTheory/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Atelieraura/game-theory.git"
+    "url": "https://github.com/theorygambit/gameTheory.git"
   },
   "engines": {
     "node": ">=20"
