@@ -5,7 +5,7 @@
   "subtitleFa": "هر مبحث، چهار صفحه",
   "descriptionFa": "راهنمای تصویریِ نظریه بازی‌ها به زبان ساده: از معمای زندانی تا تعادل نش. هر مبحث در چهار صفحه‌ی کوتاه، با مثال‌هایی از زندگی روزمره.",
   "author": "Atelier Aura",
-  "repository": "https://github.com/Atelieraura/game-theory",
+  "repository": "https://github.com/theorygambit/gameTheory",
   "version": "1.0.0",
   "parts": [
     { "id": "begin", "titleFa": "آغاز", "titleEn": "Foundations", "from": 1, "to": 12 },
