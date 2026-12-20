@@ -109,7 +109,7 @@ export function Library() {
       <footer className="colophon">
         <LogoMark size={36} />
         <p>ساخته‌شده در <b>Atelier Aura</b> · حروف: وزیرمتن (OFL)</p>
-        <a href={book.meta.repository} rel="noopener" className="gh"><Icon name="github" size={18} /><span>github.com/Atelieraura/game-theory</span></a>
+        <a href={book.meta.repository} rel="noopener" className="gh"><Icon name="github" size={18} /><span>github.com/theorygambit/gameTheory</span></a>
         <small>نسخه‌ی {FaText.digits(book.meta.version)}</small>
       </footer>
       {showAppearance && <AppearanceSheet onClose={() => setShowAppearance(false)} />}
