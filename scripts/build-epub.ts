@@ -50,7 +50,7 @@ add("cover", "cover.xhtml", "جلد", doc("جلد", `<div class="coverimg"><img 
 const tips = [
   "هر مبحث چهار صفحه دارد: معرفی، قاعده، بهترین و بدترین حرکت، و مثالی از زندگی.",
   "مباحث بر اساس شماره‌شان چیده شده‌اند و می‌توانید هر کدام را جداگانه بخوانید.",
-  "نسخه‌ی تعاملی با ورق‌زدنِ واقعی: github.com/Atelieraura/game-theory",
+  "نسخه‌ی تعاملی با ورق‌زدنِ واقعی: github.com/theorygambit/gameTheory",
 ];
 add("title", "title.xhtml", meta.titleFa, doc(meta.titleFa, `<section class="pg fm" epub:type="titlepage"><div class="runhead">GAME THEORY</div><h1>${esc(meta.titleFa)}</h1><div class="en-title">${esc(meta.titleEn)}</div><div class="rule"></div><p class="lead">${esc(meta.descriptionFa)}</p><ol>${tips.map((t, i) => `<li><b>${FaText.digits(i + 1)}</b>${esc(t)}</li>`).join("")}</ol><p class="runhead" style="margin-top:2em">${esc(meta.author)} · ${esc("ویراست " + FaText.digits(1))}</p></section>`));
 
