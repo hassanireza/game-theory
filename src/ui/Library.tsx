@@ -5,9 +5,10 @@ import { FaText } from "../lib/numerals";
 import { useStore } from "../lib/Store";
 import { progress, router } from "../app/services";
 import { Router } from "../lib/Router";
-import { AppearanceSheet } from "./AppearanceSheet";
-import { BookCover, LogoMark } from "./Brand";
+import { BookCover } from "./Brand";
+import { Colophon } from "./Colophon";
 import { Icon } from "./Icon";
+import { SiteHeader } from "./SiteHeader";
 
 const BASE = "downloads/";
 export const DOWNLOAD_FILES = { pdf: "game-theory-print-a5.pdf", epub: "game-theory.epub" } as const;
@@ -15,7 +16,6 @@ export const DOWNLOAD_FILES = { pdf: "game-theory-print-a5.pdf", epub: "game-the
 export function Library() {
   const p = useStore(progress);
   const [q, setQ] = useState("");
-  const [showAppearance, setShowAppearance] = useState(false);
   const last = p.position ? book.page(p.position) : undefined;
   const resume = last && last.kind !== "title" ? last : undefined;
   const readKey = resume ? resume.key : book.startPage.key;
@@ -28,10 +28,7 @@ export function Library() {
 
   return (
     <main className="library">
-      <header className="lib-bar">
-        <div className="brand"><LogoMark size={30} /><span>نظریه بازی‌ها</span></div>
-        <button className="icon-btn" onClick={() => setShowAppearance(true)} aria-label="نمایش"><Icon name="text" /></button>
-      </header>
+      <SiteHeader active="book" />
 
       <section className="hero">
         <BookCover className="hero-cover" />
@@ -106,13 +103,9 @@ export function Library() {
         ))}
       </section>
 
-      <footer className="colophon">
-        <LogoMark size={36} />
-        <p>ساخته‌شده در <b>Atelier Aura</b> · حروف: وزیرمتن (OFL)</p>
-        <a href={book.meta.repository} rel="noopener" className="gh"><Icon name="github" size={18} /><span>github.com/theorygambit/gameTheory</span></a>
+      <Colophon repo={book.meta.repository} label="github.com/theorygambit/gameTheory">
         <small>نسخه‌ی {FaText.digits(book.meta.version)}</small>
-      </footer>
-      {showAppearance && <AppearanceSheet onClose={() => setShowAppearance(false)} />}
+      </Colophon>
     </main>
   );
 }
