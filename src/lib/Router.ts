@@ -1,6 +1,6 @@
 import { Store } from "./Store";
 
-export type Route = { name: "library" } | { name: "read"; key: string } | { name: "films"; id: string | null };
+export type Route = { name: "library" } | { name: "read"; key: string } | { name: "films"; id: string | null; code?: boolean };
 
 /** Hash router: works on GitHub Pages under any base path with no server rewrites. */
 export class Router extends Store<Route> {
@@ -10,8 +10,8 @@ export class Router extends Store<Route> {
   }
 
   static parse(hash: string): Route {
-    const f = /^#\/films(?:\/([\w-]+))?\/?$/.exec(hash);
-    if (f) return { name: "films", id: f[1] ?? null };
+    const f = /^#\/films(?:\/([\w-]+)(?:\/(code))?)?\/?$/.exec(hash);
+    if (f) return { name: "films", id: f[1] ?? null, code: Boolean(f[2]) };
     const m = /^#\/read\/(.+)$/.exec(hash);
     return m ? { name: "read", key: Router.keyFromPath(decodeURIComponent(m[1])) } : { name: "library" };
   }
@@ -20,7 +20,7 @@ export class Router extends Store<Route> {
   static pathFromKey(k: string) { return k.replace(":", "/"); }
   static href(route: Route) {
     if (route.name === "read") return `#/read/${Router.pathFromKey(route.key)}`;
-    if (route.name === "films") return route.id ? `#/films/${route.id}` : "#/films";
+    if (route.name === "films") return route.id ? `#/films/${route.id}${route.code ? "/code" : ""}` : "#/films";
     return "#/";
   }
 
