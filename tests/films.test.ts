@@ -74,8 +74,10 @@ test("clock formats mm:ss in Persian digits", () => {
   assert.equal(Clock.format(5, false), "0:05");
 });
 test("router understands the films routes", () => {
-  assert.deepEqual(Router.parse("#/films"), { name: "films", id: null });
-  assert.deepEqual(Router.parse("#/films/hypergame"), { name: "films", id: "hypergame" });
+  assert.deepEqual(Router.parse("#/films"), { name: "films", id: null, code: false });
+  assert.deepEqual(Router.parse("#/films/hypergame"), { name: "films", id: "hypergame", code: false });
+  assert.deepEqual(Router.parse("#/films/hypergame/code"), { name: "films", id: "hypergame", code: true });
+  assert.equal(Router.href({ name: "films", id: "x", code: true }), "#/films/x/code");
   assert.equal(Router.href({ name: "films", id: "x" }), "#/films/x");
   assert.equal(Router.href({ name: "films", id: null }), "#/films");
   assert.deepEqual(Router.parse("#/read/nash-equilibrium/2"), { name: "read", key: "nash-equilibrium:2" });
