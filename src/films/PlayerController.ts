@@ -13,6 +13,8 @@ export interface PlayerState {
   readonly rate: number;
   readonly fullscreen: boolean;
   readonly failed: boolean;
+  /** Playing was requested but the next frames are not downloaded yet. */
+  readonly buffering: boolean;
 }
 
 const RATES = [0.5, 1, 1.5, 2] as const;
@@ -37,11 +39,11 @@ export class PlayerController extends Store<PlayerState> {
   private resumeAfterScrub = false;
 
   constructor(frameRate = 30) {
-    super({ ready: false, playing: false, ended: false, time: 0, duration: 0, buffered: 0, muted: SessionPrefs.muted, loop: SessionPrefs.loop, rate: 1, fullscreen: false, failed: false });
+    super({ ready: false, playing: false, ended: false, time: 0, duration: 0, buffered: 0, muted: SessionPrefs.muted, loop: SessionPrefs.loop, rate: 1, fullscreen: false, failed: false, buffering: false });
     this.frameRate = frameRate;
   }
 
-  private static readonly EVENTS = ["loadedmetadata", "durationchange", "canplay", "play", "pause", "ended", "timeupdate", "progress", "seeking", "seeked", "error", "volumechange", "ratechange"] as const;
+  private static readonly EVENTS = ["loadedmetadata", "durationchange", "canplay", "play", "pause", "ended", "timeupdate", "progress", "seeking", "seeked", "error", "volumechange", "ratechange", "waiting", "stalled", "playing"] as const;
 
   attach(video: HTMLVideoElement, host: HTMLElement): void {
     this.detach();
@@ -77,7 +79,7 @@ export class PlayerController extends Store<PlayerState> {
     for (let i = 0; i < v.buffered.length; i++) if (v.buffered.start(i) <= v.currentTime + 0.25) buffered = Math.max(buffered, v.buffered.end(i));
     this.patch({
       ready: v.readyState >= 1, playing: !v.paused && !v.ended, ended: v.ended, time: v.currentTime,
-      duration: Number.isFinite(v.duration) ? v.duration : 0, buffered, muted: v.muted, rate: v.playbackRate, failed: v.error !== null,
+      duration: Number.isFinite(v.duration) ? v.duration : 0, buffered, muted: v.muted, rate: v.playbackRate, failed: v.error !== null, buffering: !v.paused && !v.ended && v.readyState < 3 && v.error === null,
     });
   };
 

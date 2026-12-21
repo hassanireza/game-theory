@@ -30,6 +30,11 @@ const PATHS = {
   file: "M7 3.5h7l4 4V20a.5.5 0 01-.5.5h-10A.5.5 0 017 20zM14 3.5V8h4",
   folder: "M3.5 6.5a1 1 0 011-1h4.2l2 2.2h8.8a1 1 0 011 1V18a1 1 0 01-1 1h-15a1 1 0 01-1-1z",
   down: "M6 9l6 6 6-6",
+  share: "M12 15V4M8 8l4-4 4 4M5 12v7h14v-7",
+  more: "M5 12h.01M12 12h.01M19 12h.01",
+  sidebar: "M4.5 5.5h15v13h-15zM9.5 5.5v13",
+  plus: "M12 5v14M5 12h14",
+  minus: "M5 12h14",
   external: "M7 17L17 7M8.5 7H17v8.5",
 } as const;
 
