@@ -13,7 +13,9 @@ self.addEventListener("activate", (e) => {
 
 self.addEventListener("fetch", (e) => {
   const req = e.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
+  // Only handle this app's own scope. The films repo is served from the same origin (…github.io/films/),
+  // and its videos, manifest and source files must always come straight from the network.
+  if (req.method !== "GET" || !req.url.startsWith(self.registration.scope)) return;
   if (req.mode === "navigate") {
     e.respondWith(fetch(req).catch(() => caches.match("./") || caches.match("index.html")));
     return;
