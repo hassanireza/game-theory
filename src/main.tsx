@@ -6,6 +6,7 @@ import "./styles/base.css";
 import "./styles/page.css";
 import "./styles/reader.css";
 import "./styles/library.css";
+import "./styles/films.css";
 
 createRoot(document.getElementById("root")!).render(<StrictMode><App /></StrictMode>);
 

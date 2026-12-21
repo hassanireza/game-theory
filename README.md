@@ -44,6 +44,24 @@ All URLs are relative and routing is hash-based, so it works under `/gameTheory/
 
 **On iPhone:** open the site in Safari → Share → *Add to Home Screen*. The icon is `public/icons/apple-touch-icon.png`.
 
+## Films tab
+
+`#/films` is a second tab next to the book: a masonry wall of videos made with code. Tap a film to open the theater
+(video, details, and the project's source with a file tree). Nothing about the films lives in this repo. At run time the
+site reads `manifest.json`, posters, videos and source files from the **`theorygambit/films`** repo, published with GitHub
+Pages at `https://theorygambit.github.io/films/`. Adding a film never needs a change or a rebuild here.
+
+- The address is one constant in [`src/films/config.ts`](src/films/config.ts).
+- Local testing against a local copy of the films repo:
+  ```bash
+  # in the films repo
+  node scripts/build-manifest.mjs _site && npx http-server _site --cors -p 8080
+  # in this repo, then open http://localhost:5173/?filmsBase=http://localhost:8080/#/films
+  npm run dev
+  ```
+- Routes: `#/films` (wall), `#/films/<id>` (theater, shareable). Back closes the theater.
+- The service worker ignores everything outside its own scope, so the films repo (same origin) is never cached by it.
+
 ## Add more theories
 
 Drop a JSON file into `content/topics/` (or import slide HTML) — see [`content/README.md`](content/README.md). The app, EPUB and
